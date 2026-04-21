@@ -1,0 +1,95 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && isOwner(userId);
+      allow create: if signedIn() && isOwner(userId)
+        && request.resource.data.userId == userId;
+      allow update: if signedIn() && isOwner(userId);
+    }
+
+    match /rides/{rideId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.driverId == request.auth.uid
+        && request.resource.data.seatsAvailable <= request.resource.data.seats
+        && request.resource.data.price >= 0;
+      // Booking flows (passenger + driver) update seatsAvailable / status in transactions.
+      allow update: if signedIn();
+      allow delete: if signedIn() && resource.data.driverId == request.auth.uid;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if signedIn() && (
+        resource.data.passengerId == request.auth.uid ||
+        resource.data.driverId == request.auth.uid
+      );
+      allow create: if signedIn()
+        && request.resource.data.passengerId == request.auth.uid;
+      allow update: if signedIn() && (
+        resource.data.passengerId == request.auth.uid ||
+        resource.data.driverId == request.auth.uid
+      );
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn();
+      allow update: if signedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /conversations/{conversationId} {
+      allow read: if signedIn() && (
+        resource.data.driverId == request.auth.uid ||
+        resource.data.passengerId == request.auth.uid
+      );
+      allow create: if signedIn() && (
+        request.resource.data.driverId == request.auth.uid ||
+        request.resource.data.passengerId == request.auth.uid
+      );
+      allow update: if signedIn() && (
+        resource.data.driverId == request.auth.uid ||
+        resource.data.passengerId == request.auth.uid
+      );
+      allow delete: if false;
+    }
+
+    match /messages/{messageId} {
+      allow read: if signedIn() && resource.data.conversationId != null &&
+        exists(/databases/$(database)/documents/conversations/$(resource.data.conversationId)) &&
+        (
+          get(/databases/$(database)/documents/conversations/$(resource.data.conversationId)).data.driverId == request.auth.uid ||
+          get(/databases/$(database)/documents/conversations/$(resource.data.conversationId)).data.passengerId == request.auth.uid
+        );
+      allow create: if signedIn() && request.resource.data.conversationId != null &&
+        exists(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)) &&
+        (
+          (
+            request.resource.data.senderId == request.auth.uid &&
+            (
+              get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.driverId == request.auth.uid ||
+              get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.passengerId == request.auth.uid
+            )
+          ) ||
+          (
+            request.resource.data.senderId == 'system' &&
+            get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.driverId == request.auth.uid
+          )
+        );
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="35%" r="80%">
+      <stop offset="0" stop-color="rgba(249,115,22,0.18)"/>
+      <stop offset="0.55" stop-color="rgba(249,115,22,0.05)"/>
+      <stop offset="1" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="rgba(249,115,22,0.95)"/>
+      <stop offset="1" stop-color="rgba(255,154,77,0.55)"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+  </defs>
+  <rect width="720" height="720" fill="rgba(10,10,10,1)"/>
+  <rect width="720" height="720" fill="url(#bg)"/>
+
+  <!-- glass shield -->
+  <path
+    d="M360 140 C 430 175, 495 180, 560 190 V 360 C 560 505, 458 585, 360 620 C 262 585, 160 505, 160 360 V 190 C 225 180, 290 175, 360 140 Z"
+    fill="rgba(255,255,255,0.03)"
+    stroke="rgba(255,255,255,0.08)"
+    stroke-width="2"
+  />
+
+  <!-- orange edge glow -->
+  <path
+    d="M360 150 C 425 182, 490 186, 550 195 V 360 C 550 496, 455 570, 360 604 C 265 570, 170 496, 170 360 V 195 C 230 186, 295 182, 360 150 Z"
+    fill="none"
+    stroke="url(#edge)"
+    stroke-width="2.5"
+    opacity="0.85"
+  />
+  <path
+    d="M360 150 C 425 182, 490 186, 550 195 V 360 C 550 496, 455 570, 360 604 C 265 570, 170 496, 170 360 V 195 C 230 186, 295 182, 360 150 Z"
+    fill="none"
+    stroke="rgba(249,115,22,0.35)"
+    stroke-width="10"
+    opacity="0.45"
+    filter="url(#soft)"
+  />
+
+  <!-- check mark hint -->
+  <path
+    d="M270 380 L330 440 L460 310"
+    fill="none"
+    stroke="rgba(74,210,149,0.75)"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.55"
+  />
+</svg>
+

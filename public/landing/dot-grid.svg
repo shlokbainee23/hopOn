@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <pattern id="p" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="rgba(255,220,200,0.12)"/>
+      <circle cx="14" cy="10" r="1" fill="rgba(249,115,22,0.10)"/>
+    </pattern>
+  </defs>
+  <rect width="240" height="240" fill="url(#p)" />
+</svg>
+

@@ -1,0 +1,243 @@
+/* HopOn premium landing — design tokens & effects (scoped) */
+.hopon-landing {
+  --lp-bg-base: #090910;
+  --lp-bg-card: rgba(255, 255, 255, 0.04);
+  --lp-bg-glass: rgba(255, 255, 255, 0.07);
+  --lp-border-glass: rgba(255, 255, 255, 0.12);
+  --lp-orange-primary: #ff6b1a;
+  --lp-orange-glow: rgba(255, 107, 26, 0.35);
+  --lp-orange-subtle: rgba(255, 107, 26, 0.12);
+  --lp-white-primary: #f2f2f0;
+  --lp-white-muted: rgba(242, 242, 240, 0.55);
+  --lp-white-faint: rgba(242, 242, 240, 0.2);
+  --lp-cyan-accent: #00d4ff;
+  --lp-cyan-glow: rgba(0, 212, 255, 0.25);
+  --lp-success-green: #00e676;
+  --lp-font-display: "Syne", system-ui, sans-serif;
+  --lp-font-body: "DM Sans", system-ui, sans-serif;
+  --lp-ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hopon-landing .lp-glass {
+  background: var(--lp-bg-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--lp-border-glass);
+  border-radius: 20px;
+}
+
+.hopon-landing .lp-orange-glow-shadow {
+  box-shadow: 0 0 24px var(--lp-orange-glow);
+}
+
+.hopon-landing .lp-grid-bg {
+  background-color: var(--lp-bg-base);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hopon-landing .lp-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: var(--lp-font-display);
+  font-weight: 800;
+  font-size: min(28vw, 220px);
+  letter-spacing: -0.06em;
+  color: rgba(242, 242, 240, 0.02);
+  user-select: none;
+}
+
+@keyframes lp-particle-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(4px, -12px, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes lp-float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(-12deg) rotateY(-18deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotateX(-12deg) rotateY(-18deg);
+  }
+}
+
+.hopon-landing .lp-car-float {
+  animation: lp-float-y 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes lp-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+.hopon-landing .lp-pulse-dot {
+  animation: lp-pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes lp-dash-move {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.hopon-landing .lp-road-dash {
+  animation: lp-dash-move 0.8s linear infinite;
+}
+
+@keyframes lp-confetti {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0), var(--ty, -80px), 0) scale(0.3);
+  }
+}
+
+.hopon-landing .lp-confetti-piece {
+  animation: lp-confetti 1.2s var(--lp-ease-cinematic) forwards;
+}
+
+@keyframes lp-city-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-40px, 20px, 0);
+  }
+}
+
+.hopon-landing .lp-city-grid {
+  animation: lp-city-drift 48s linear infinite alternate;
+}
+
+@keyframes lp-rise-cards {
+  0% {
+    transform: translate3d(0, 40px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, -120px, 0);
+    opacity: 0;
+  }
+}
+
+.hopon-landing .lp-drift-card {
+  animation: lp-rise-cards 14s var(--lp-ease-cinematic) infinite;
+}
+
+body.hopon-landing-hide-cursor,
+body.hopon-landing-hide-cursor * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hopon-landing .lp-particle-drift {
+    animation: none !important;
+  }
+
+  .hopon-landing .lp-car-float,
+  .hopon-landing .lp-pulse-dot,
+  .hopon-landing .lp-road-dash,
+  .hopon-landing .lp-confetti-piece,
+  .hopon-landing .lp-city-grid,
+  .hopon-landing .lp-drift-card {
+    animation: none !important;
+  }
+}
+
+/* Horizontal slide deck — exiting panel (3D peel) */
+.hopon-landing .lp-slide-panel {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hopon-landing .lp-slide-panel--exit-forward {
+  transform: rotateY(-25deg) scale(0.88) translateZ(-60px);
+  opacity: 0.3;
+}
+
+.hopon-landing .lp-slide-panel--exit-back {
+  transform: rotateY(25deg) scale(0.88) translateZ(-60px);
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hopon-landing .lp-slide-panel {
+    transition: none;
+  }
+
+  .hopon-landing .lp-slide-panel--exit-forward,
+  .hopon-landing .lp-slide-panel--exit-back {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* —— HopOn horizontal slide deck (rebuild) —— */
+html.hopon-slide-lock,
+body.hopon-slide-lock {
+  overflow: hidden !important;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #08080f;
+}
+
+.hopon-slide-deck {
+  --bg: #08080f;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-blur: blur(24px) saturate(160%);
+  --orange: #ff6b1a;
+  --orange-glow: rgba(255, 107, 26, 0.35);
+  --orange-dim: rgba(255, 107, 26, 0.12);
+  --cyan: #00d4ff;
+  --cyan-glow: rgba(0, 212, 255, 0.25);
+  --green: #00e676;
+  --white: #f2f2f0;
+  --muted: rgba(242, 242, 240, 0.5);
+  --faint: rgba(242, 242, 240, 0.18);
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.hopon-slide-lock.hopon-slide-hide-cursor,
+body.hopon-slide-lock.hopon-slide-hide-cursor * {
+  cursor: none !important;
+}

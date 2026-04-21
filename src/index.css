@@ -1,0 +1,457 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :root {
+    /* HopOn theme tokens (dark) */
+    --bg-primary: #0b0b0c;
+    --bg-secondary: #111111;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --stroke: rgba(255, 255, 255, 0.1);
+    --accent: #ff7a00;
+    --text-body: rgba(255, 255, 255, 0.92);
+    --hopon-glass-fill: rgba(24, 24, 27, 0.45);
+    --hopon-glass-fill-soft: rgba(24, 24, 27, 0.35);
+    --hopon-glass-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.5);
+    --hopon-card-bg: rgba(255, 255, 255, 0.02);
+    --hopon-dropdown-bg: rgba(15, 15, 15, 0.96);
+    --hopon-dropdown-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 120, 0, 0.1);
+
+    --background: 240 6% 6%;
+    --foreground: 0 0% 98%;
+    --card: 240 5% 10%;
+    --card-foreground: 0 0% 98%;
+    --primary: 24 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 4% 18%;
+    --muted-foreground: 240 5% 58%;
+    --accent: 240 4% 16%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 18%;
+    --input: 240 5% 18%;
+    --ring: 24 100% 55%;
+    --radius: 0.875rem;
+  }
+
+  .hopon-app * {
+    @apply border-border;
+  }
+
+  .hopon-app {
+    @apply font-sans antialiased text-[15px] font-normal leading-normal;
+    color: var(--text-body);
+  }
+
+  /* Cinematic landing — subtle film grain */
+  .cinematic-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+    background-size: 280px 280px;
+  }
+}
+
+@layer components {
+  /* Matches Auth / premium shell — use inside .hopon-app */
+  .hopon-glass {
+    @apply rounded-3xl backdrop-blur-xl;
+    border: 1px solid var(--stroke);
+    background: var(--hopon-glass-fill);
+    box-shadow: var(--hopon-glass-shadow);
+  }
+
+  .hopon-glass-soft {
+    @apply rounded-2xl backdrop-blur-md;
+    border: 1px solid var(--stroke);
+    background: var(--hopon-glass-fill-soft);
+    box-shadow: var(--hopon-glass-shadow);
+  }
+
+  /* —— HopOn typography system (Inter, premium dark hierarchy) —— */
+  .hopon-page-title {
+    font-size: clamp(2.25rem, 4vw, 2.5rem);
+    @apply font-sans font-semibold leading-[1.1] tracking-[-0.02em] text-[var(--text-primary)];
+  }
+
+  .hopon-page-title-sub {
+    @apply font-sans text-xl font-semibold leading-tight tracking-[-0.02em] text-[var(--text-primary)] md:text-2xl;
+  }
+
+  .hopon-section-title {
+    @apply font-sans text-[22px] font-semibold leading-tight tracking-[-0.01em] text-[var(--text-primary)] md:text-[26px];
+  }
+
+  .hopon-card-title {
+    @apply font-sans text-[16px] font-medium leading-snug text-[var(--text-primary)] md:text-[17px];
+  }
+
+  .hopon-card-heading {
+    @apply font-sans text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[var(--text-primary)] md:text-[16px];
+  }
+
+  .hopon-body {
+    @apply font-sans text-[15px] font-normal leading-[1.6] text-[var(--text-secondary)];
+  }
+
+  .hopon-body-sm {
+    @apply font-sans text-sm font-normal leading-relaxed text-[var(--text-secondary)];
+  }
+
+  .hopon-label {
+    @apply font-sans text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--text-muted)] md:text-xs;
+  }
+
+  .hopon-value {
+    @apply font-sans text-[17px] font-semibold tabular-nums text-[var(--text-primary)] md:text-lg;
+  }
+
+  .hopon-text-primary {
+    color: var(--text-primary);
+  }
+
+  .hopon-text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .hopon-text-muted {
+    color: var(--text-muted);
+  }
+
+  .app-shell {
+    background: #0f0f0f;
+  }
+
+  .left-sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #161616;
+    border-right: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    height: auto;
+    min-height: 64px;
+    background: #161616;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    flex-shrink: 0;
+    /* Let notification badge / focus rings paint outside the bar; main-area still clips the shell */
+    overflow: visible;
+    position: relative;
+    z-index: 20;
+  }
+
+  .top-bar-inner {
+    display: flex;
+    width: 100%;
+    max-width: 1600px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 10px 2rem;
+    min-height: 64px;
+  }
+
+  .top-bar-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    flex: 1;
+    padding-right: 1rem;
+  }
+
+  .top-bar-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .page-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .content-scroll {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .filter-card {
+    background: var(--hopon-card-bg);
+    border: 1px solid var(--stroke);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .filter-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .filter-card-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+  }
+
+  .filter-card-header p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0;
+  }
+
+  .filter-inputs-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-wrap: nowrap;
+  }
+
+  .filter-inputs-row > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .filter-inputs-grid {
+    align-items: flex-end;
+    position: relative;
+  }
+
+  .filter-inputs-grid > * {
+    min-width: 0;
+  }
+
+  .filter-field-control,
+  .filter-inputs-row .hopon-select,
+  .filter-inputs-row input[type="date"],
+  .filter-inputs-row .hopon-combobox-input,
+  .filter-inputs-grid .hopon-select,
+  .filter-inputs-grid input[type="date"],
+  .filter-inputs-grid .hopon-combobox-input {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    color: #fff !important;
+    min-height: 38px;
+    height: 38px;
+  }
+
+  .match-summary {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .match-summary .match-accent {
+    color: #f97316;
+    font-weight: 600;
+  }
+
+  .right-sidebar {
+    width: 100%;
+    min-width: 0;
+    flex-shrink: 0;
+    overflow-y: auto;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    padding: 20px 16px;
+    background: #161616;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @media (min-width: 1280px) {
+    .right-sidebar {
+      border-top: none;
+      border-left: 1px solid rgb(255 255 255 / 0.1);
+    }
+  }
+
+  .find-sidebar-panel {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .hopon-muted {
+    color: var(--text-muted);
+  }
+
+  .hopon-select {
+    @apply flex h-11 w-full cursor-pointer appearance-none rounded-xl px-3 py-2 pr-9 text-[15px] font-normal leading-normal transition-colors focus-visible:outline-none;
+    border: 1px solid var(--stroke);
+    background-color: color-mix(in srgb, var(--bg-secondary) 50%, transparent);
+    color: var(--text-primary);
+    box-shadow: none;
+  }
+
+  .hopon-select:focus-visible {
+    box-shadow:
+      0 0 0 1px rgba(255, 120, 0, 0.5),
+      0 0 12px rgba(255, 120, 0, 0.3);
+  }
+
+  /* Solid floating panels — route combobox, notification menu, etc. */
+  .hopon-dropdown-panel {
+    background: var(--hopon-dropdown-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+    box-shadow: var(--hopon-dropdown-shadow);
+    z-index: 9999;
+  }
+
+  .hopon-dropdown-panel--animate {
+    animation: hopon-dropdown-in 0.18s ease-out forwards;
+  }
+
+  @keyframes hopon-dropdown-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hopon-combobox-input:focus,
+  .hopon-combobox-input:focus-visible {
+    outline: none !important;
+    box-shadow:
+      0 0 0 1px rgba(255, 120, 0, 0.5),
+      0 0 12px rgba(255, 120, 0, 0.3) !important;
+  }
+
+  .hopon-dropdown-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    border-left: 2px solid transparent;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: color-mix(in srgb, var(--text-primary) 85%, transparent);
+    border-radius: 6px;
+    transition:
+      background-color 0.18s ease-out,
+      color 0.18s ease-out,
+      border-color 0.18s ease-out,
+      transform 0.18s ease-out;
+  }
+
+  .hopon-dropdown-item:hover {
+    background-color: rgba(255, 120, 0, 0.12);
+    color: var(--text-primary);
+  }
+
+  .hopon-dropdown-item--kbd {
+    background-color: rgba(255, 120, 0, 0.12);
+    color: var(--text-primary);
+  }
+
+  .hopon-dropdown-item:focus {
+    outline: none;
+  }
+
+  .hopon-dropdown-item:focus-visible {
+    background-color: rgba(255, 120, 0, 0.12);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 2px rgba(255, 120, 0, 0.45);
+  }
+
+  .hopon-dropdown-item--active {
+    background-color: rgba(255, 120, 0, 0.2);
+    border-left-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .hopon-dropdown-item--active:hover {
+    background-color: rgba(255, 120, 0, 0.26);
+    color: var(--text-primary);
+  }
+
+  .hopon-dropdown-item--active.hopon-dropdown-item--kbd {
+    background-color: rgba(255, 120, 0, 0.22);
+    color: var(--text-primary);
+  }
+
+  /* Notification / list rows — same readability rules */
+  .hopon-dropdown-row {
+    padding: 10px 14px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--text-primary) 88%, transparent);
+    transition: background-color 0.18s ease-out, transform 0.18s ease-out;
+  }
+
+  .hopon-dropdown-row:hover {
+    background-color: rgba(255, 120, 0, 0.1);
+    transform: scale(1.005);
+  }
+
+  .hopon-textarea {
+    @apply min-h-[120px] w-full rounded-xl px-3 py-2.5 text-sm transition-colors focus-visible:outline-none;
+    border: 1px solid var(--stroke);
+    background-color: color-mix(in srgb, var(--bg-secondary) 50%, transparent);
+    color: var(--text-primary);
+  }
+
+  .hopon-textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  .hopon-textarea:focus-visible {
+    box-shadow:
+      0 0 0 1px rgba(255, 120, 0, 0.5),
+      0 0 12px rgba(255, 120, 0, 0.3);
+  }
+}
