@@ -11,10 +11,13 @@ interface ImportMetaEnv {
   readonly VITE_FIREBASE_APP_ID: string;
   readonly VITE_PUSHER_KEY: string;
   readonly VITE_PUSHER_CLUSTER: string;
+  /** Render / gateway origin — required on Vercel (no trailing slash). Empty in dev → Vite `/api` proxy. */
+  readonly VITE_API_URL?: string;
+  /** @deprecated Use VITE_API_URL */
   readonly VITE_PUSHER_GATEWAY_URL?: string;
   /** Use POST /api/auth/firebase-custom-token (Firebase Admin on gateway) — production default */
   readonly VITE_FIREBASE_AUTH_BACKEND?: string;
-  /** Base URL for API gateway (empty in dev = same origin + Vite proxy) */
+  /** @deprecated Use VITE_API_URL */
   readonly VITE_API_GATEWAY_URL?: string;
 }
 

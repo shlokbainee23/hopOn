@@ -8,31 +8,16 @@ import {
   safeFirebaseSignOut,
   waitForFirebaseAuthReady,
 } from "@/services/firebase";
+import { ApiPaths } from "@/constants/apiRoutes";
+import { fetchApi } from "@/lib/apiClient";
 import { getFirebaseMessage } from "@/utils/errors";
 
 const BACKEND_AUTH_ENABLED = import.meta.env.VITE_FIREBASE_AUTH_BACKEND === "true";
-
-const FIREBASE_CUSTOM_TOKEN_PATH = "/api/auth/firebase-custom-token";
-
-function resolveCustomTokenUrl(): string {
-  const base = (
-    import.meta.env.VITE_API_GATEWAY_URL ||
-    import.meta.env.VITE_PUSHER_GATEWAY_URL ||
-    ""
-  )
-    .trim()
-    .replace(/\/$/, "");
-  return base ? `${base}${FIREBASE_CUSTOM_TOKEN_PATH}` : FIREBASE_CUSTOM_TOKEN_PATH;
-}
 
 function logDev(message: string) {
   if (import.meta.env.DEV) {
     console.info("[FirebaseAuthSync]", message);
   }
-}
-
-async function sleep(ms: number) {
-  return new Promise((res) => setTimeout(res, ms));
 }
 
 class NonRetryableAuthError extends Error {
@@ -47,17 +32,20 @@ async function fetchFirebaseCustomToken(accessToken: string, signal: AbortSignal
     throw new Error("Not signed in — no Supabase session token.");
   }
 
-  const url = resolveCustomTokenUrl();
-  logDev(`POST ${url}`);
+  logDev(`POST ${ApiPaths.firebaseCustomToken} (resolved via api client)`);
 
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json",
+  const res = await fetchApi(
+    ApiPaths.firebaseCustomToken,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      signal,
     },
-    signal,
-  });
+    { maxAttempts: 4 },
+  );
   logDev(`Custom-token response: ${res.status}`);
 
   const data = (await res.json().catch(() => ({}))) as { token?: string; error?: string };
@@ -188,33 +176,24 @@ export function useFirebaseAuthSync() {
           return;
         }
 
-        // Auto-retry once for transient timing issues on refresh.
-        let lastErr: unknown = null;
-        for (let attempt = 0; attempt < 2; attempt++) {
-          try {
-            logDev(`token restore attempt ${attempt + 1}/2`);
-            const firebaseToken = await fetchFirebaseCustomToken(accessToken, controller.signal);
-            if (isStale()) return;
+        try {
+          logDev("token restore (gateway retries transient failures)");
+          const firebaseToken = await fetchFirebaseCustomToken(accessToken, controller.signal);
+          if (isStale()) return;
 
-            logDev("Signing in to Firebase with custom token…");
-            const cred = await signInWithCustomToken(getFirebaseAuth(), firebaseToken);
-            if (isStale()) return;
+          logDev("Signing in to Firebase with custom token…");
+          const cred = await signInWithCustomToken(getFirebaseAuth(), firebaseToken);
+          if (isStale()) return;
 
-            const fbUid = cred.user?.uid || getFirebaseAuth().currentUser?.uid || "";
-            if (!fbUid) throw new Error("Firebase login failed");
-            if (fbUid !== user.id) throw new Error("Firebase UID mismatch");
+          const fbUid = cred.user?.uid || getFirebaseAuth().currentUser?.uid || "";
+          if (!fbUid) throw new Error("Firebase login failed");
+          if (fbUid !== user.id) throw new Error("Firebase UID mismatch");
 
-            logDev(`Firebase UID linked: ${fbUid}`);
-            lastErr = null;
-            break;
-          } catch (e) {
-            if (isStale()) return;
-            if (e instanceof NonRetryableAuthError) throw e;
-            lastErr = e;
-            if (attempt < 1) await sleep(500);
-          }
+          logDev(`Firebase UID linked: ${fbUid}`);
+        } catch (e) {
+          if (isStale()) return;
+          throw e;
         }
-        if (lastErr) throw lastErr;
 
         lastLinkedUserId.current = user.id;
         lastSuccessfulAccessToken.current = accessToken;

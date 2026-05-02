@@ -1,20 +1,26 @@
+import { ApiPaths } from "@/constants/apiRoutes";
+import { fetchApi } from "@/lib/apiClient";
 import { getAccessToken } from "@/lib/supabase";
 
 /**
  * Marks a ride as completed (driver-only). Server validates driverId and idempotency.
- * PATCH /api/rides/:id/complete — proxied to the HopOn gateway.
+ * PATCH /api/rides/:id/complete — HopOn gateway (dev: Vite proxy).
  */
 export async function completeRide(rideId: string): Promise<void> {
   const token = await getAccessToken();
   if (!token) throw new Error("Sign in required.");
 
-  const res = await fetch(`/api/rides/${encodeURIComponent(rideId)}/complete`, {
-    method: "PATCH",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
+  const res = await fetchApi(
+    ApiPaths.rideComplete(rideId),
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
     },
-  });
+    { maxAttempts: 4 },
+  );
 
   const body = (await res.json().catch(() => ({}))) as { error?: string };
 

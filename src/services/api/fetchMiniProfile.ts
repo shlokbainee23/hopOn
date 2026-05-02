@@ -1,3 +1,5 @@
+import { ApiPaths } from "@/constants/apiRoutes";
+import { fetchApi } from "@/lib/apiClient";
 import { getAccessToken } from "@/lib/supabase";
 
 export type MiniProfileResponse = {
@@ -11,9 +13,13 @@ export async function fetchMiniProfile(userId: string): Promise<MiniProfileRespo
   const token = await getAccessToken();
   if (!token) throw new Error("Sign in required.");
 
-  const res = await fetch(`/api/users/${encodeURIComponent(userId)}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const res = await fetchApi(
+    ApiPaths.userProfile(userId),
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    },
+    { maxAttempts: 4 },
+  );
 
   const body = (await res.json().catch(() => ({}))) as Partial<MiniProfileResponse> & { error?: string };
 

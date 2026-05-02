@@ -1,6 +1,10 @@
 import { FirebaseError } from "firebase/app";
+import { ApiPaths } from "@/constants/apiRoutes";
+import { ApiConfigError, BackendUnreachableError, fetchApi } from "@/lib/apiClient";
 
 export function getFirebaseMessage(err: unknown): string {
+  if (err instanceof ApiConfigError) return err.message;
+  if (err instanceof BackendUnreachableError) return err.message;
   if (err instanceof FirebaseError) {
     switch (err.code) {
       case "auth/configuration-not-found":
@@ -35,16 +39,18 @@ export async function pusherBroadcast(
 ): Promise<void> {
   const token = await getToken();
   if (!token) throw new Error("Not signed in");
-  const base = import.meta.env.VITE_PUSHER_GATEWAY_URL || "";
-  const url = `${base || ""}/api/pusher/broadcast`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+  const res = await fetchApi(
+    ApiPaths.pusherBroadcast,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(body),
     },
-    body: JSON.stringify(body),
-  });
+    { maxAttempts: 4 },
+  );
   if (!res.ok) {
     const j = (await res.json().catch(() => ({}))) as { error?: string };
     throw new Error(j.error || `Pusher broadcast failed (${res.status})`);

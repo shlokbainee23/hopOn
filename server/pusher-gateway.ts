@@ -1,11 +1,12 @@
 import "dotenv/config";
 import cors from "cors";
 import express from "express";
+import { applyGatewayHttpSecurity } from "./httpSecurity";
 import { createClient } from "@supabase/supabase-js";
 import admin from "firebase-admin";
 import Pusher from "pusher";
 
-const PORT = Number(process.env.PUSHER_GATEWAY_PORT ?? 4000);
+const PORT = Number(process.env.PORT ?? process.env.PUSHER_GATEWAY_PORT ?? 4000);
 
 const supabaseUrl = process.env.SUPABASE_URL?.trim();
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
@@ -100,11 +101,23 @@ function initFirebaseAdminOnce(): boolean {
 const firebaseAdminOk = initFirebaseAdminOnce();
 
 const app = express();
+applyGatewayHttpSecurity(app);
 
-const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? "")
-  .split(",")
-  .map((o) => o.trim())
-  .filter(Boolean);
+/** Always allowed in production (merged with `ALLOWED_ORIGINS`). No wildcard — safe with `credentials: true`. */
+const BUILTIN_FRONTEND_ORIGINS = [
+  "https://hop-on-alpha.vercel.app",
+  "https://hop-nfz2840w7-shlokbainee23s-projects.vercel.app",
+] as const;
+
+function buildAllowedOriginSet(): Set<string> {
+  const fromEnv = (process.env.ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
+  return new Set<string>([...BUILTIN_FRONTEND_ORIGINS, ...fromEnv]);
+}
+
+const allowedOriginSet = buildAllowedOriginSet();
 
 app.use(
   cors({
@@ -113,17 +126,20 @@ app.use(
         cb(null, true);
         return;
       }
-      if (allowedOrigins.length === 0) {
-        if (process.env.NODE_ENV === "production") {
-          cb(null, false);
-          return;
-        }
+      if (allowedOriginSet.has(origin)) {
         cb(null, true);
         return;
       }
-      cb(null, allowedOrigins.includes(origin));
+      if (process.env.NODE_ENV !== "production") {
+        cb(null, true);
+        return;
+      }
+      cb(null, false);
     },
     credentials: true,
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "Accept", "X-Requested-With"],
+    optionsSuccessStatus: 204,
   }),
 );
 app.use(express.json({ limit: "256kb" }));

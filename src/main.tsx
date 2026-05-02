@@ -24,9 +24,9 @@ function DevMissingEnv() {
           <code className="text-brand-400">VITE_SUPABASE_ANON_KEY</code>, then refresh.
         </p>
         <p className="hopon-body-sm hopon-text-muted">
-          Add Firebase <strong>Web</strong> config for Firestore. Use the API gateway for{" "}
-          <code className="text-zinc-400">signInWithCustomToken</code> with{" "}
-          <code className="text-zinc-400">SUPABASE_SERVICE_ROLE_KEY</code> on the server.
+          Add Firebase <strong>Web</strong> config for Firestore. Deploy the gateway on Render and set{" "}
+          <code className="text-zinc-400">VITE_API_URL</code> on Vercel (leave empty locally — Vite proxies{" "}
+          <code className="text-zinc-400">/api</code>).
         </p>
       </div>
     </div>

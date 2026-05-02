@@ -5,7 +5,11 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const gateway = env.VITE_PUSHER_GATEWAY_URL || "http://localhost:4000";
+  const gateway =
+    env.VITE_API_URL ||
+    env.VITE_API_GATEWAY_URL ||
+    env.VITE_PUSHER_GATEWAY_URL ||
+    "http://localhost:4000";
 
   return {
     plugins: [react()],
@@ -19,23 +23,7 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       proxy: {
-        "/api/pusher": {
-          target: gateway,
-          changeOrigin: true,
-        },
-        "/api/auth": {
-          target: gateway,
-          changeOrigin: true,
-        },
-        "/api/rides": {
-          target: gateway,
-          changeOrigin: true,
-        },
-        "/api/users": {
-          target: gateway,
-          changeOrigin: true,
-        },
-        "/api/account": {
+        "/api": {
           target: gateway,
           changeOrigin: true,
         },
