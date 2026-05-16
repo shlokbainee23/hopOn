@@ -79,11 +79,11 @@ export function S4_LivePreview() {
           </div>
         </div>
 
-        <div className="relative mt-6 min-h-[420px] flex-1 lg:mt-0">
+        <div className="relative mt-4 min-h-0 flex-1 sm:mt-6 sm:min-h-[280px] lg:mt-0 lg:min-h-[420px]">
           <motion.div
             data-enter
             layout
-            className="glass-card hoverable absolute left-1/2 top-1/2 w-full max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[22px] lg:left-auto lg:right-0 lg:translate-x-0"
+            className="glass-card hoverable relative w-full max-w-[520px] overflow-hidden rounded-[22px] lg:absolute lg:left-auto lg:right-0 lg:top-1/2 lg:-translate-y-1/2"
             style={{
               boxShadow: "0 18px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,106,26,0.1) inset",
             }}

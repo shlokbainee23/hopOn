@@ -42,8 +42,14 @@ const items: NavItem[] = [
 
 export function Sidebar({
   collapsed = false,
+  isMobileDrawer = false,
+  mobileOpen = false,
+  onMobileClose,
 }: {
   collapsed?: boolean;
+  isMobileDrawer?: boolean;
+  mobileOpen?: boolean;
+  onMobileClose?: () => void;
 }) {
   const loc = useLocation();
   const navigate = useNavigate();
@@ -71,13 +77,31 @@ export function Sidebar({
     toast.success("Logged out successfully");
   }
 
+  const drawerWidth = "w-[min(280px,88vw)]";
+
   return (
-    <aside
-      className={cn(
-        "left-sidebar relative z-10 flex h-screen min-h-0 flex-col border-r border-white/[0.06] bg-[rgba(10,10,14,0.65)] backdrop-blur transition-[width] duration-300 ease-in-out",
-        collapsed ? "w-[78px]" : "w-[220px]",
-      )}
-    >
+    <>
+      {isMobileDrawer && mobileOpen ? (
+        <button
+          type="button"
+          aria-label="Close menu"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px] lg:hidden"
+          onClick={onMobileClose}
+        />
+      ) : null}
+      <aside
+        className={cn(
+          "left-sidebar flex h-screen min-h-0 flex-col border-r border-white/[0.06] bg-[rgba(10,10,14,0.65)] backdrop-blur transition-[width,transform] duration-300 ease-in-out",
+          isMobileDrawer
+            ? cn(
+                "fixed inset-y-0 left-0 z-50 shadow-2xl",
+                drawerWidth,
+                mobileOpen ? "translate-x-0" : "-translate-x-full pointer-events-none",
+              )
+            : cn("relative z-10", collapsed ? "w-[78px]" : "w-[220px]"),
+        )}
+        aria-hidden={isMobileDrawer && !mobileOpen}
+      >
       <SidebarHeader collapsed={collapsed} />
 
       <nav
@@ -102,8 +126,9 @@ export function Sidebar({
               label={label}
               icon={Icon}
               active={on}
-              collapsed={collapsed}
+              collapsed={isMobileDrawer ? false : collapsed}
               unreadCount={unread}
+              onNavigate={isMobileDrawer ? onMobileClose : undefined}
             />
           );
         })}
@@ -137,6 +162,7 @@ export function Sidebar({
         </div>
       </div>
     </aside>
+    </>
   );
 }
 

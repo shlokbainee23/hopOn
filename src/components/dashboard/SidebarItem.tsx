@@ -10,6 +10,7 @@ export function SidebarItem({
   active,
   collapsed,
   unreadCount,
+  onNavigate,
 }: {
   to: string;
   label: string;
@@ -17,10 +18,12 @@ export function SidebarItem({
   active: boolean;
   collapsed: boolean;
   unreadCount?: number;
+  onNavigate?: () => void;
 }) {
   return (
     <Link
       to={to}
+      onClick={onNavigate}
       className={cn(
         "group relative flex w-full items-center rounded-[10px] text-sm font-medium transition-[background-color,color,filter] duration-200 ease-out",
         collapsed

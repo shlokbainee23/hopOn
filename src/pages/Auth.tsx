@@ -102,7 +102,7 @@ export default function AuthPage() {
       <div className="pointer-events-none fixed -left-32 top-1/4 h-72 w-72 rounded-full bg-brand-500/25 blur-[100px]" />
       <div className="pointer-events-none fixed -right-24 bottom-0 h-64 w-64 rounded-full bg-brand-600/20 blur-[90px]" />
 
-      <header className="relative z-20 mx-auto flex w-full max-w-[1600px] shrink-0 items-center justify-between px-8 py-2.5">
+      <header className="relative z-20 mx-auto flex w-full max-w-[1600px] shrink-0 items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
         <Link
           to="/"
           className="flex items-center gap-2 rounded-xl outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-brand-500/50"
@@ -121,7 +121,7 @@ export default function AuthPage() {
         </button>
       </header>
 
-      <main className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col justify-center px-8 pb-3 pt-1">
+      <main className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col justify-center px-4 pb-3 pt-1 sm:px-6 lg:px-8">
         <div
           className={cn(
             "relative max-h-[min(calc(100dvh-5rem),640px)] w-full overflow-hidden rounded-2xl border border-white/[0.09]",

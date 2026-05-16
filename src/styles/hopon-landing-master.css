@@ -2016,3 +2016,30 @@ body.hopon-landing-master textarea,
 body.hopon-landing-master select {
   cursor: text;
 }
+
+@media (max-width: 639px) {
+  .hopon-landing-master .hlm-nav-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .hopon-landing-master .hlm-nav-arrow--left {
+    left: 8px;
+  }
+
+  .hopon-landing-master .hlm-nav-arrow--right {
+    right: 8px;
+  }
+
+  .hopon-landing-master .hlm-nav-dots {
+    bottom: max(36px, env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 479px) {
+  .hopon-landing-master .hlm-nav-arrow {
+    display: none;
+  }
+}

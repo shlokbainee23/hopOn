@@ -1,9 +1,11 @@
-import { Bell, ChevronLeft, ChevronRight } from "lucide-react";
+import { Bell, ChevronLeft, ChevronRight, Menu } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { AppSidebar } from "@/components/layout/AppSidebar";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { getPageShellMeta } from "@/constants/pageShellMeta";
 import { useAuth } from "@/context/AuthContext";
 import { MiniProfileProvider } from "@/context/MiniProfileContext";
@@ -16,7 +18,7 @@ import { useRideStore } from "@/store/useRideStore";
 import { cn } from "@/utils/cn";
 
 const primaryBtnStackClass =
-  "shell-primary-btn-stack mt-1 inline-flex max-w-full items-center justify-center whitespace-nowrap rounded-lg border-0 bg-[#f97316] px-4 py-[7px] text-[13px] font-bold text-white shadow-none transition-all duration-200 ease-out hover:-translate-y-px hover:bg-[#ea6c0a]";
+  "shell-primary-btn-stack mt-0 inline-flex max-w-[min(100%,10rem)] items-center justify-center whitespace-nowrap rounded-lg border-0 bg-[#f97316] px-3 py-1.5 text-xs font-bold text-white shadow-none transition-all duration-200 ease-out hover:-translate-y-px hover:bg-[#ea6c0a] sm:mt-1 sm:max-w-full sm:px-4 sm:py-[7px] sm:text-[13px]";
 
 export default function AppLayout() {
   const { user } = useAuth();
@@ -24,12 +26,24 @@ export default function AppLayout() {
   const { notifications, unreadCount, setNotifications, markAllRead } = useRideStore();
   const [bellOpen, setBellOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const location = useLocation();
   const seenNotifIds = useRef<Set<string>>(new Set());
   const notifInit = useRef(false);
 
   const shell = getPageShellMeta(location.pathname);
   const isFindPage = location.pathname === "/find";
+
+  const pagePadding = "px-4 sm:px-6 lg:px-8";
+
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (isDesktop) setMobileNavOpen(false);
+  }, [isDesktop]);
 
   useEffect(() => {
     if (!user || !firebaseReady) return;
@@ -136,8 +150,14 @@ export default function AppLayout() {
         <div className="hopon-app app-shell flex h-screen overflow-hidden bg-[#0f0f0f] text-[var(--text-primary)]">
           <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-18%,rgba(255,122,26,0.12),transparent_50%)]" />
           <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_70%_45%_at_100%_0%,rgba(255,122,26,0.06),transparent_45%)]" />
-          <AppSidebar collapsed={sidebarCollapsed} />
+          <AppSidebar
+            collapsed={isDesktop ? sidebarCollapsed : false}
+            isMobileDrawer={!isDesktop}
+            mobileOpen={mobileNavOpen}
+            onMobileClose={() => setMobileNavOpen(false)}
+          />
 
+          {isDesktop ? (
           <button
             type="button"
             onClick={() => setSidebarCollapsed((v) => !v)}
@@ -169,8 +189,9 @@ export default function AppLayout() {
               )}
             </span>
           </button>
+          ) : null}
 
-          <div className="main-area relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          <div className="main-area relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-[calc(3.75rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
             {user && !firebaseReady && (
               <div className="border-b border-white/10 bg-[rgba(255,255,255,0.04)] px-4 py-3 text-sm backdrop-blur-sm">
                 <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-2 md:flex-row md:items-center md:justify-between">
@@ -205,10 +226,20 @@ export default function AppLayout() {
             )}
             <header className={cn("top-bar", isFindPage && "!pb-3")}>
               <div className="top-bar-inner">
-                <div className="top-bar-left min-w-0">
+                <div className="top-bar-left flex min-w-0 items-start gap-3">
+                  {!isDesktop ? (
+                    <button
+                      type="button"
+                      onClick={() => setMobileNavOpen(true)}
+                      className="mt-0.5 shrink-0 rounded-lg p-2 text-white/70 transition hover:bg-white/[0.06] hover:text-white"
+                      aria-label="Open menu"
+                    >
+                      <Menu className="h-5 w-5" />
+                    </button>
+                  ) : null}
                   <div className="min-w-0">
-                    <h1 className="shell-top-title m-0 text-[26.5px] font-semibold leading-[1.2] text-white">{shell.title}</h1>
-                    <p className="shell-top-tagline m-0 mt-1 text-[13px] leading-snug text-[rgba(255,255,255,0.45)]">
+                    <h1 className="shell-top-title m-0 text-xl font-semibold sm:text-2xl lg:text-[26.5px] leading-[1.2] text-white">{shell.title}</h1>
+                    <p className="shell-top-tagline m-0 mt-0.5 line-clamp-2 text-xs sm:mt-1 sm:text-[13px] leading-snug text-[rgba(255,255,255,0.45)]">
                       {shell.tagline}
                     </p>
                   </div>
@@ -306,8 +337,8 @@ export default function AppLayout() {
                 className={cn(
                   "mx-auto flex min-h-0 w-full flex-1 flex-col",
                   isFindPage
-                    ? "w-full min-w-0 max-w-[1600px] overflow-x-hidden overflow-y-hidden px-8"
-                    : "max-w-[1600px] px-8 content-scroll overflow-y-auto",
+                    ? cn("w-full min-w-0 max-w-[1600px] overflow-x-hidden overflow-y-hidden", pagePadding)
+                    : cn("max-w-[1600px] content-scroll overflow-y-auto", pagePadding),
                 )}
                 key={location.pathname}
               >
@@ -315,6 +346,7 @@ export default function AppLayout() {
               </div>
             </div>
           </div>
+          {!isDesktop ? <MobileBottomNav /> : null}
         </div>
         <NameRequiredModal />
       </UserProfileProvider>

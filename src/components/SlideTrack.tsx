@@ -161,6 +161,10 @@ export function SlideTrack({ slides, onSlideChange }: Props) {
   }, [goTo]);
 
   useEffect(() => {
+    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const narrowViewport = window.matchMedia("(max-width: 767px)").matches;
+    if (coarsePointer || narrowViewport) return;
+
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const c = currentRef.current;

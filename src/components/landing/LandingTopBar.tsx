@@ -12,8 +12,11 @@ export function LandingTopBar() {
   const appHref = isAuthenticated ? "/find" : "/login";
 
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-[250] flex flex-col items-center gap-3 px-4 pt-4 sm:px-6">
-      <div className="pointer-events-auto flex w-full max-w-6xl items-center justify-between gap-4">
+    <header
+      className="pointer-events-none absolute inset-x-0 top-0 z-[250] flex flex-col items-center gap-2 px-3 pt-3 sm:gap-3 sm:px-6 sm:pt-4"
+      style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top, 0px))" }}
+    >
+      <div className="pointer-events-auto flex w-full max-w-6xl items-center justify-between gap-2 sm:gap-4">
         <Link
           to="/"
           className="group flex shrink-0 items-center gap-2 rounded-xl font-syne text-base font-bold tracking-tight text-white outline-none transition hover:text-white/80 focus-visible:ring-2 focus-visible:ring-[#FF6A1A]/50 md:text-lg"

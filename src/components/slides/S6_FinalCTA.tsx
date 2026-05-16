@@ -117,7 +117,7 @@ export function S6_FinalCTA() {
       >
         <div
           data-enter
-          className="glass-card hoverable absolute left-4 top-24 rounded-full px-4 py-2 text-[11px] font-semibold text-hopon-text-secondary sm:left-8 xl:left-[52px]"
+          className="glass-card hoverable absolute left-4 top-20 hidden rounded-full px-4 py-2 text-[11px] font-semibold text-hopon-text-secondary sm:left-8 sm:top-24 sm:block xl:left-[52px]"
         >
           <span className="inline-flex items-center gap-1.5">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden>
@@ -133,22 +133,28 @@ export function S6_FinalCTA() {
         </div>
         <div
           data-enter
-          className="glass-card hoverable absolute right-4 top-24 flex items-center gap-2 rounded-full border border-hopon-success/35 bg-hopon-success/10 px-4 py-2 text-[11px] font-medium text-hopon-success sm:right-8 xl:right-[52px]"
+          className="glass-card hoverable absolute right-4 top-20 hidden items-center gap-2 rounded-full border border-hopon-success/35 bg-hopon-success/10 px-4 py-2 text-[11px] font-medium text-hopon-success sm:right-8 sm:top-24 sm:flex xl:right-[52px]"
         >
           <span className="pulse-dot" />
           Live rides now
         </div>
         <p
           data-enter
-          className="absolute bottom-8 left-4 text-[11px] tracking-[2px] text-hopon-text-muted sm:left-8 xl:left-[52px]"
+          className="absolute bottom-6 left-4 hidden text-[11px] tracking-[2px] text-hopon-text-muted sm:left-8 sm:block xl:left-[52px]"
         >
           Verified · Cashless · Tracked
         </p>
         <p
           data-enter
-          className="absolute bottom-8 right-4 text-[11px] text-hopon-text-muted sm:right-8 xl:right-[52px]"
+          className="absolute bottom-6 right-4 hidden text-[11px] text-hopon-text-muted sm:right-8 sm:block xl:right-[52px]"
         >
           @vnrvjiet students only
+        </p>
+        <p
+          data-enter
+          className="absolute bottom-4 left-1/2 w-[min(90vw,20rem)] -translate-x-1/2 text-center text-[10px] text-hopon-text-muted sm:hidden"
+        >
+          Verified · Cashless · @vnrvjiet students only
         </p>
         <p
           data-enter
@@ -193,7 +199,7 @@ export function S6_FinalCTA() {
           Matches in under 10 sec
         </div>
 
-        <div className="pointer-events-auto absolute left-1/2 top-[52%] z-20 flex w-full max-w-[min(92vw,40rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center px-4 text-center">
+        <div className="pointer-events-auto absolute left-1/2 top-[50%] z-20 flex w-full max-w-[min(92vw,40rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center px-4 text-center sm:top-[52%]">
           <h1
             ref={headlineRef}
             className="text-center font-extrabold leading-[0.95] text-hopon-text-primary"
